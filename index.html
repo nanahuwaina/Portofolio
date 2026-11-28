@@ -6,17 +6,25 @@
   <title>Nana Puspita Huwaina — Statistics & Data Analytics Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #0f172a;
-      --accent: #0284c7;
-      --accent-soft: #e0f2fe;
-      --text-main: #1e293b;
-      --text-muted: #475569;
-      --bg-page: #f8fafc;
+      /* Palette: Pastel Yellow & Pastel Pink with High-Contrast Slate Typography */
+      --bg-page: #fffdf7;
       --bg-card: #ffffff;
-      --border: #e2e8f0;
+      --pastel-yellow: #fef3c7;
+      --pastel-yellow-soft: #fffbeb;
+      --pastel-yellow-border: #fde68a;
+      --pastel-pink: #fce7f3;
+      --pastel-pink-soft: #fdf2f8;
+      --pastel-pink-border: #fbcfe8;
+      --accent-rose: #db2777;
+      --accent-rose-hover: #be185d;
+      --accent-amber: #b45309;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --border-subtle: #f3e8ee;
+      --shadow-soft: 0 8px 24px -6px rgba(219, 39, 119, 0.08), 0 4px 12px -4px rgba(245, 158, 11, 0.06);
     }
 
     * {
@@ -25,20 +33,27 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
+      background: linear-gradient(160deg, var(--pastel-pink-soft) 0%, var(--bg-page) 45%, var(--pastel-yellow-soft) 100%);
+      color: var(--text-primary);
       line-height: 1.65;
       font-size: 15px;
+      min-height: 100vh;
     }
 
     a {
-      color: var(--accent);
+      color: var(--accent-rose);
       text-decoration: none;
+      transition: color 0.15s ease;
     }
 
     a:hover {
+      color: var(--accent-rose-hover);
       text-decoration: underline;
     }
 
@@ -50,100 +65,179 @@
 
     /* Header / Hero Section */
     header {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 2.25rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      background: linear-gradient(135deg, #ffffff 0%, var(--pastel-pink-soft) 55%, var(--pastel-yellow-soft) 100%);
+      border: 1.5px solid var(--pastel-pink-border);
+      border-radius: 18px;
+      padding: 2.4rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
     }
 
     .badge-role {
       display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.82rem;
-      padding: 0.3rem 0.75rem;
+      background: var(--pastel-yellow);
+      border: 1px solid var(--pastel-yellow-border);
+      color: var(--accent-amber);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+      padding: 0.35rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
     }
 
     h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+      margin-bottom: 0.6rem;
     }
 
     .contact-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
+      align-items: center;
+      gap: 0.5rem 1rem;
       font-size: 0.9rem;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       margin-bottom: 1.25rem;
       padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--pastel-pink-border);
+    }
+
+    .contact-dot {
+      color: #f472b6;
+      font-weight: 700;
     }
 
     .summary {
-      color: var(--text-main);
+      color: var(--text-primary);
       font-size: 0.96rem;
+      margin-bottom: 1.5rem;
     }
 
-    /* Navigation Bar */
+    /* Action Buttons in Header */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+      color: #ffffff !important;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.62rem 1.25rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.32);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--pastel-yellow);
+      border: 1px solid var(--pastel-yellow-border);
+      color: var(--accent-amber) !important;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 10px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #fde68a;
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    /* Quick Navigation Bar */
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 2rem;
+      gap: 0.55rem;
+      margin-bottom: 1.85rem;
     }
 
     nav a {
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 0.45rem 0.95rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 500;
+      border: 1px solid var(--pastel-pink-border);
+      color: var(--text-primary);
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 600;
       transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
     }
 
     nav a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--pastel-pink);
+      border-color: #f472b6;
+      color: var(--accent-rose);
       text-decoration: none;
     }
 
     /* Section Styling */
     section {
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.85rem 2rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.9rem 2.1rem;
       margin-bottom: 1.75rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--shadow-soft);
     }
 
     h2 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--primary);
-      padding-bottom: 0.65rem;
-      margin-bottom: 1.35rem;
-      border-bottom: 2px solid var(--border);
+      color: var(--text-primary);
+      padding-bottom: 0.7rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 2px solid var(--pastel-pink);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f472b6, #fbbf24);
     }
 
     /* Item Entries */
     .entry {
-      margin-bottom: 1.65rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed #f1e4eb;
     }
 
     .entry:last-child {
       margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
     }
 
     .entry-header {
@@ -151,102 +245,140 @@
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
-      gap: 0.35rem 1rem;
-      margin-bottom: 0.25rem;
+      gap: 0.4rem 1rem;
+      margin-bottom: 0.3rem;
     }
 
     .entry-title {
       font-weight: 700;
       font-size: 1.03rem;
-      color: var(--primary);
+      color: var(--text-primary);
     }
 
     .entry-location {
       font-weight: 400;
-      color: var(--text-muted);
-      font-size: 0.92rem;
+      color: var(--text-secondary);
+      font-size: 0.91rem;
     }
 
     .entry-date {
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--accent);
+      background: var(--pastel-yellow);
+      border: 1px solid var(--pastel-yellow-border);
+      color: var(--accent-amber);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
     .entry-subtitle {
       font-style: italic;
-      font-weight: 500;
-      color: var(--text-main);
-      margin-bottom: 0.45rem;
-      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--accent-rose);
+      margin-bottom: 0.5rem;
+      font-size: 0.93rem;
     }
 
     .org-desc {
       font-size: 0.89rem;
-      color: var(--text-muted);
-      margin-bottom: 0.6rem;
+      color: var(--text-secondary);
+      background: var(--pastel-yellow-soft);
+      border-left: 3px solid #fbbf24;
+      padding: 0.55rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 0.7rem;
     }
 
     ul.bullets {
       padding-left: 1.25rem;
-      color: var(--text-main);
+      color: var(--text-primary);
     }
 
     ul.bullets li {
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.42rem;
+    }
+
+    ul.bullets li::marker {
+      color: #ec4899;
     }
 
     /* Projects Grid */
     .project-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.15rem;
     }
 
     .project-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem 1.3rem;
-      background: #fcfdff;
+      border: 1px solid var(--pastel-pink-border);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem;
+      background: linear-gradient(180deg, #ffffff 0%, var(--pastel-pink-soft) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:nth-child(even) {
+      border-color: var(--pastel-yellow-border);
+      background: linear-gradient(180deg, #ffffff 0%, var(--pastel-yellow-soft) 100%);
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(236, 72, 153, 0.08);
     }
 
     .project-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.5rem;
       margin-bottom: 0.35rem;
     }
 
     .project-title {
       font-weight: 700;
-      color: var(--primary);
-      font-size: 0.99rem;
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      line-height: 1.4;
     }
 
     .project-meta {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
+      color: var(--accent-rose);
+      margin-bottom: 0.55rem;
+    }
+
+    .project-desc {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
     }
 
     .project-link {
       display: inline-block;
-      margin-top: 0.55rem;
-      font-size: 0.85rem;
+      align-self: flex-start;
+      font-size: 0.83rem;
       font-weight: 600;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
+      background: var(--pastel-pink);
+      border: 1px solid var(--pastel-pink-border);
+      color: var(--accent-rose);
+      padding: 0.3rem 0.75rem;
+      border-radius: 8px;
+    }
+
+    .project-link:hover {
+      background: #fbcfe8;
+      text-decoration: none;
     }
 
     /* Skills Tags */
     .skill-group {
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.25rem;
     }
 
     .skill-group:last-child {
@@ -254,33 +386,44 @@
     }
 
     .skill-label {
-      font-weight: 600;
-      font-size: 0.92rem;
-      margin-bottom: 0.5rem;
-      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-primary);
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
-    .tag {
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 0.3rem 0.75rem;
-      border-radius: 6px;
+    .tag-hard {
+      background: var(--pastel-pink-soft);
+      border: 1px solid var(--pastel-pink-border);
+      color: var(--accent-rose);
+      padding: 0.32rem 0.8rem;
+      border-radius: 8px;
       font-size: 0.86rem;
-      font-weight: 500;
+      font-weight: 600;
+    }
+
+    .tag-soft {
+      background: var(--pastel-yellow-soft);
+      border: 1px solid var(--pastel-yellow-border);
+      color: var(--accent-amber);
+      padding: 0.32rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
     }
 
     footer {
       text-align: center;
       font-size: 0.85rem;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       margin-top: 2rem;
+      padding: 1rem;
     }
 
     @media (max-width: 640px) {
@@ -288,7 +431,10 @@
         padding: 1.35rem;
       }
       h1 {
-        font-size: 1.6rem;
+        font-size: 1.65rem;
+      }
+      .project-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -301,16 +447,24 @@
       <h1>Nana Puspita Huwaina</h1>
       <div class="contact-bar">
         <span>+62 857-2251-3737</span>
-        <span>&bull;</span>
+        <span class="contact-dot">&bull;</span>
         <a href="mailto:nana24001@mail.unpad.ac.id">nana24001@mail.unpad.ac.id</a>
-        <span>&bull;</span>
+        <span class="contact-dot">&bull;</span>
         <a href="https://linkedin.com/in/nanapuspita" target="_blank" rel="noopener noreferrer">linkedin.com/in/nanapuspita</a>
-        <span>&bull;</span>
+        <span class="contact-dot">&bull;</span>
         <a href="https://nanahuwaina.github.io/Portofolio/" target="_blank" rel="noopener noreferrer">nanahuwaina.github.io/Portofolio/</a>
       </div>
       <p class="summary">
         A communicative and responsive Statistics undergraduate with strong curiosity, a passion for continuous learning, and a keen interest in statistics, data analysis, and programming. Solution-oriented with strong emotional regulation, enthusiastic about connecting with new people, and actively engaged in activities that expand both technical and interpersonal skills.
       </p>
+      <div class="hero-actions">
+        <a href="CV_Nana%20Puspita%20Huwaina.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Download Full CV (PDF) &darr;
+        </a>
+        <a href="#projects" class="btn-secondary">
+          Explore Data Projects &rarr;
+        </a>
+      </div>
     </header>
 
     <!-- QUICK NAVIGATION -->
@@ -373,71 +527,83 @@
       <div class="project-grid">
 
         <div class="project-card">
-          <div class="project-top">
-            <div class="project-title">Global Energy-Climate Transition &amp; Biomass Paradox Dashboard (SDG 7 &amp; 13)</div>
-            <span class="entry-date">2026</span>
+          <div>
+            <div class="project-top">
+              <div class="project-title">Global Energy-Climate Transition &amp; Biomass Paradox Dashboard (SDG 7 &amp; 13)</div>
+              <span class="entry-date">2026</span>
+            </div>
+            <div class="project-meta">Data Mining Team Project</div>
+            <p class="project-desc">
+              Clustered 189 countries across 6 SDG indicators using four unsupervised algorithms (including K-Means <em>k</em> = 4 and GMM) up to 2027 projections, and built an interactive web dashboard featuring regime mapping, country benchmarking, and an AI data assistant.
+            </p>
           </div>
-          <div class="project-meta">Data Mining Team Project</div>
-          <p>
-            Clustered 189 countries across 6 SDG indicators using four unsupervised algorithms (including K-Means <em>k</em> = 4 and GMM) up to 2027 projections, and built an interactive web dashboard featuring regime mapping, country benchmarking, and an AI data assistant.
-          </p>
           <a class="project-link" href="https://febrianggi.github.io/biomass-paradox/dashboard/" target="_blank" rel="noopener noreferrer">View Live Dashboard &rarr;</a>
         </div>
 
         <div class="project-card">
-          <div class="project-top">
-            <div class="project-title">Spatial Geostatistical Modeling &amp; Interactive Dashboard: Meuse River Zinc Concentration</div>
-            <span class="entry-date">2026</span>
+          <div>
+            <div class="project-top">
+              <div class="project-title">Spatial Geostatistical Modeling &amp; Interactive Dashboard: Meuse River Zinc Concentration</div>
+              <span class="entry-date">2026</span>
+            </div>
+            <div class="project-meta">Spatial Statistics Team Project</div>
+            <p class="project-desc">
+              Performed Bayesian geostatistical modeling (INLA-SPDE) on 155 validated soil samples to generate a 3,103-grid Zinc prediction map—reducing model DIC from 221 to 69 by capturing spatial autocorrelation (Moran's <em>I</em> = 0.119, <em>p</em> &lt; 0.0001)—and deployed an interactive R Shiny simulation lab.
+            </p>
           </div>
-          <div class="project-meta">Spatial Statistics Team Project</div>
-          <p>
-            Performed Bayesian geostatistical modeling (INLA-SPDE) on 155 validated soil samples to generate a 3,103-grid Zinc prediction map—reducing model DIC from 221 to 69 by capturing spatial autocorrelation (Moran's <em>I</em> = 0.119, <em>p</em> &lt; 0.0001)—and deployed an interactive R Shiny simulation lab.
-          </p>
           <a class="project-link" href="https://nanahuwaina.shinyapps.io/peta-spasial-meuse/" target="_blank" rel="noopener noreferrer">View Interactive R Shiny App &rarr;</a>
         </div>
 
         <div class="project-card">
-          <div class="project-top">
-            <div class="project-title">Statistical Consulting: Sales Data System &amp; Analytics for BUMDes Desa Sayang</div>
-            <span class="entry-date">2026</span>
+          <div>
+            <div class="project-top">
+              <div class="project-title">Statistical Consulting: Sales Data System &amp; Analytics for BUMDes Desa Sayang</div>
+              <span class="entry-date">2026</span>
+            </div>
+            <div class="project-meta">Statistical Consultant (Team Project)</div>
+            <p class="project-desc">
+              Collaborated with BUMDes Desa Sayang stakeholders to diagnose retail record-keeping bottlenecks and designed a structured sales data workflow alongside an analytical reporting system to support data-driven inventory decisions.
+            </p>
           </div>
-          <div class="project-meta">Statistical Consultant (Team Project)</div>
-          <p>
-            Collaborated with BUMDes Desa Sayang stakeholders to diagnose retail record-keeping bottlenecks and designed a structured sales data workflow alongside an analytical reporting system to support data-driven inventory decisions.
-          </p>
         </div>
 
         <div class="project-card">
-          <div class="project-top">
-            <div class="project-title">Cooking Oil Price Forecasting Using Time Series Analysis (ARIMA)</div>
-            <span class="entry-date">2026</span>
+          <div>
+            <div class="project-top">
+              <div class="project-title">Cooking Oil Price Forecasting Using Time Series Analysis (ARIMA)</div>
+              <span class="entry-date">2026</span>
+            </div>
+            <div class="project-meta">Time Series Analysis Team Project</div>
+            <p class="project-desc">
+              Built and tuned an ARIMA forecasting model through stationarity testing, ACF/PACF diagnostics, and error evaluation (MAPE/RMSE) on historical commodity prices to generate reliable short-term market trend projections.
+            </p>
           </div>
-          <div class="project-meta">Time Series Analysis Team Project</div>
-          <p>
-            Built and tuned an ARIMA forecasting model through stationarity testing, ACF/PACF diagnostics, and error evaluation (MAPE/RMSE) on historical commodity prices to generate reliable short-term market trend projections.
-          </p>
         </div>
 
         <div class="project-card">
-          <div class="project-top">
-            <div class="project-title">Consumer Behavior Analysis on Buy Now Pay Later (BNPL) Usage Frequency</div>
-            <span class="entry-date">2026</span>
+          <div>
+            <div class="project-top">
+              <div class="project-title">Consumer Behavior Analysis on Buy Now Pay Later (BNPL) Usage Frequency</div>
+              <span class="entry-date">2026</span>
+            </div>
+            <div class="project-meta">Categorical Data Analysis Team Project</div>
+            <p class="project-desc">
+              Modeled demographic and behavioral determinants of BNPL usage frequency using Ordinal Logistic Regression (Proportional and Partial Proportional Odds) in R, complete with VIF multicollinearity diagnostics and reproducible reporting via R Markdown/Quarto.
+            </p>
           </div>
-          <div class="project-meta">Categorical Data Analysis Team Project</div>
-          <p>
-            Modeled demographic and behavioral determinants of BNPL usage frequency using Ordinal Logistic Regression (Proportional and Partial Proportional Odds) in R, complete with VIF multicollinearity diagnostics and reproducible reporting via R Markdown/Quarto.
-          </p>
         </div>
 
         <div class="project-card">
-          <div class="project-top">
-            <div class="project-title">Himasta Student Organization &amp; UKM Management Database System</div>
-            <span class="entry-date">2025</span>
+          <div>
+            <div class="project-top">
+              <div class="project-title">Himasta Student Organization &amp; UKM Management Database System</div>
+              <span class="entry-date">2025</span>
+            </div>
+            <div class="project-meta">Database Systems Team Project</div>
+            <p class="project-desc">
+              Designed a relational database schema and developed a local web dashboard application via VS Code to centralize member records, organization divisions, and UKM participation tracking for Himasta Unpad.
+            </p>
           </div>
-          <div class="project-meta">Database Systems Team Project</div>
-          <p>
-            Designed a relational database schema and developed a local web dashboard application via VS Code to centralize member records, organization divisions, and UKM participation tracking for Himasta Unpad.
-          </p>
         </div>
 
       </div>
@@ -545,27 +711,27 @@
       <div class="skill-group">
         <div class="skill-label">Hard Skills &amp; Tools</div>
         <div class="tags">
-          <span class="tag">R</span>
-          <span class="tag">Python</span>
-          <span class="tag">SQL</span>
-          <span class="tag">Microsoft Excel</span>
-          <span class="tag">SPSS</span>
-          <span class="tag">Minitab</span>
-          <span class="tag">Power BI / Tableau</span>
-          <span class="tag">Git / GitHub</span>
-          <span class="tag">VS Code</span>
+          <span class="tag-hard">R</span>
+          <span class="tag-hard">Python</span>
+          <span class="tag-hard">SQL</span>
+          <span class="tag-hard">Microsoft Excel</span>
+          <span class="tag-hard">SPSS</span>
+          <span class="tag-hard">Minitab</span>
+          <span class="tag-hard">Power BI / Tableau</span>
+          <span class="tag-hard">Git / GitHub</span>
+          <span class="tag-hard">VS Code</span>
         </div>
       </div>
       <div class="skill-group">
         <div class="skill-label">Soft Skills</div>
         <div class="tags">
-          <span class="tag">Time Management</span>
-          <span class="tag">Leadership</span>
-          <span class="tag">Team Management</span>
-          <span class="tag">Critical Thinking</span>
-          <span class="tag">Analytical Problem Solving</span>
-          <span class="tag">Cross-Functional Coordination</span>
-          <span class="tag">Public Speaking</span>
+          <span class="tag-soft">Time Management</span>
+          <span class="tag-soft">Leadership</span>
+          <span class="tag-soft">Team Management</span>
+          <span class="tag-soft">Critical Thinking</span>
+          <span class="tag-soft">Analytical Problem Solving</span>
+          <span class="tag-soft">Cross-Functional Coordination</span>
+          <span class="tag-soft">Public Speaking</span>
         </div>
       </div>
     </section>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | [Nama Lengkap Anda] - Mahasiswa Statistika</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;      /* Biru gelap profesional */
+            --secondary: #2563eb;    /* Biru aksen */
+            --bg-light: #f8fafc;     /* Latar abu-abu sangat muda */
+            --text-dark: #1e293b;    /* Teks utama */
+            --text-muted: #64748b;   /* Teks sekunder */
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigasi */
+        nav {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #172554 100%);
+            color: var(--white);
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p.subtitle {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        /* Container Utama */
+        section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        h2.section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--secondary);
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        /* About & Skills */
+        .about-text {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-box {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-box h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: #eff6ff;
+            color: var(--primary);
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .card .tools {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .card a.project-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .card a.project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Timeline Organisasi & Pendidikan */
+        .timeline-item {
+            background: var(--white);
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            border-radius: 0 8px 8px 0;
+            border-top: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .timeline-item h3 {
+            color: var(--text-dark);
+            font-size: 1.15rem;
+        }
+
+        .timeline-meta {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .timeline-item ul {
+            margin-left: 1.2rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer & Kontak */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 5%;
+            margin-top: 2rem;
+        }
+
+        footer h2 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: var(--white);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 2px;
+        }
+
+        .contact-links a:hover {
+            border-bottom: 1px solid var(--white);
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 2rem;
+        }
+
+        /* Responsif HP */
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi Atas -->
+    <nav>
+        <a href="#" class="logo">[NamaPanggilan].stat</a>
+        <ul class="nav-links">
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Organisasi</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- Bagian Utama (Hero) -->
+    <header>
+        <h1>[Nama Lengkap Anda]</h1>
+        <p class="subtitle">Mahasiswa S1 Statistika | Antusias Analisis Data, Pemodelan Statistik & Business Intelligence</p>
+        <div class="btn-group">
+            <a href="#projects" class="btn btn-primary">Lihat Proyek Data</a>
+            <!-- Jika punya file CV.pdf, upload ke repo GitHub yang sama dan ganti href menjadi "CV_NamaAnda.pdf" -->
+            <a href="[Link-Google-Drive-CV-Anda]" target="_blank" class="btn btn-outline">Unduh CV (PDF)</a>
+        </div>
+    </header>
+
+    <!-- Tentang Saya -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-text">
+            <p>
+                Halo! Saya <strong>[Nama Lengkap Anda]</strong>, mahasiswa tingkat [Semester, misal: 5 / 6] Program Studi Statistika di <strong>[Nama Universitas Anda]</strong>. Saya memiliki ketertarikan kuat dalam mengolah data mentah menjadi wawasan (<em>insight</em>) yang mendukung pengambilan keputusan.
+            </p>
+            <br>
+            <p>
+                Selain mendalami metode analisis statistik dan pemrograman data di perkuliahan, saya juga aktif mengasah kemampuan kepemimpinan, komunikasi, dan manajemen tim melalui berbagai kegiatan organisasi kampus. Saat ini, saya sedang mencari <strong>kesempatan magang (Internship)</strong> di bidang <em>Data Analyst, Data Science, Business Intelligence,</em> atau <em>Market Research</em>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Keahlian (Skills) -->
+    <section id="skills">
+        <h2 class="section-title">Skills & Tools</h2>
+        <div class="skills-grid">
+            <div class="skill-box">
+                <h3>Pemrograman & Database</h3>
+                <div class="tags">
+                    <span class="tag">R Studio</span>
+                    <span class="tag">Python (Pandas, Scikit-Learn)</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">Microsoft Excel (Advanced)</span>
+                </div>
+            </div>
+            <div class="skill-box">
+                <h3>Metode Statistika</h3>
+                <div class="tags">
+                    <span class="tag">Analisis Regresi</span>
+                    <span class="tag">Time Series / Peramalan</span>
+                    <span class="tag">Uji Hipotesis & ANOVA</span>
+                    <span class="tag">Multivariat & Clustering</span>
+                    <span class="tag">Metodologi Survei</span>
+                </div>
+            </div>
+            <div class="skill-box">
+                <h3>Visualisasi & Soft Skills</h3>
+                <div class="tags">
+                    <span class="tag">Tableau / Looker Studio</span>
+                    <span class="tag">SPSS / Minitab</span>
+                    <span class="tag">Public Speaking</span>
+                    <span class="tag">Manajemen Proyek & Tim</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyek Analisis Data -->
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            
+            <!-- Proyek 1 -->
+            <div class="card">
+                <div>
+                    <h3>[Judul Proyek 1: Misal - Prediksi Tingkat Churn Pelanggan E-Commerce]</h3>
+                    <div class="tools">Python • Regresi Logistik • Random Forest</div>
+                    <p>
+                        Menganalisis 5.000+ data transaksi untuk mengidentifikasi faktor utama pelanggan berhenti berlangganan. Model menghasilkan akurasi 86% dan memberikan rekomendasi strategi retensi pelanggan.
+                    </p>
+                </div>
+                <a href="[Link-GitHub-atau-Colab-Proyek-1]" target="_blank" class="project-link">Lihat Kode & Laporan →</a>
+            </div>
+
+            <!-- Proyek 2 -->
+            <div class="card">
+                <div>
+                    <h3>[Judul Proyek 2: Misal - Peramalan Inflasi Bahan Pokok Menggunakan ARIMA]</h3>
+                    <div class="tools">R Studio • Time Series • Visualisasi Data</div>
+                    <p>
+                        Melakukan pemodelan deret waktu pada data BPS tahun 2020–2025 untuk memproyeksikan tren harga komoditas pangan selama 6 bulan ke depan dengan tingkat kesalahan (MAPE) di bawah 4%.
+                    </p>
+                </div>
+                <a href="[Link-RPubs-atau-GitHub-Proyek-2]" target="_blank" class="project-link">Lihat Analisis →</a>
+            </div>
+
+            <!-- Proyek 3 -->
+            <div class="card">
+                <div>
+                    <h3>[Judul Proyek 3: Misal - Dashboard Interaktif Penjualan Retail]</h3>
+                    <div class="tools">SQL • Looker Studio / Tableau • Excel</div>
+                    <p>
+                        Membersihkan data penjualan kotor menggunakan SQL dan merancang dashboard interaktif untuk memantau performa produk per wilayah, membantu mempercepat evaluasi penjualan mingguan.
+                    </p>
+                </div>
+                <a href="[Link-Dashboard-Proyek-3]" target="_blank" class="project-link">Lihat Dashboard →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Pengalaman Organisasi & Pendidikan -->
+    <section id="experience">
+        <h2 class="section-title">Organisasi & Pendidikan</h2>
+
+        <div class="timeline-item">
+            <h3>[Jabatan Anda, misal: Kepala Divisi Riset & Keilmuan] — [Nama Himpunan/Organisasi]</h3>
+            <div class="timeline-meta">[Bulan Tahun Mulai] – [Bulan Tahun Selesai / Sekarang]</div>
+            <ul>
+                <li>Memimpin tim beranggotakan [Jumlah] staf dalam merancang dan menganalisis survei kepuasan mahasiswa dengan total [Jumlah] responden.</li>
+                <li>Menginisiasi pelatihan olah data (R/Python) bagi mahasiswa baru yang diikuti oleh lebih dari [Jumlah] peserta.</li>
+            </ul>
+        </div>
+
+        <div class="timeline-item">
+            <h3>[Jabatan Kepanitiaan, misal: Koordinator Acara / Humas] — [Nama Acara Kampus/Nasional]</h3>
+            <div class="timeline-meta">[Bulan Tahun]</div>
+            <ul>
+                <li>Berkoordinasi dengan [Jumlah] pembicara dan mitra sponsor untuk menyukseskan seminar nasional statistika.</li>
+                <li>Mengelola alur komunikasi tim dan menyusun laporan evaluasi pasca-acara berbasis data umpan balik peserta.</li>
+            </ul>
+        </div>
+
+        <div class="timeline-item">
+            <h3>S1 Statistika — [Nama Universitas Anda]</h3>
+            <div class="timeline-meta">[Tahun Masuk] – Sekarang | IPK: [X.XX / 4.00]</div>
+            <ul>
+                <li>Mata Kuliah Relevan: Analisis Regresi Terapan, Metode Peramalan, Analisis Multivariat, Teknik Sampling & Survei, Basis Data.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <footer id="contact">
+        <h2>Tertarik Berdiskusi atau Kolaborasi Magang?</h2>
+        <p>Silakan hubungi saya melalui email atau terhubung di LinkedIn dan GitHub.</p>
+        <div class="contact-links">
+            <a href="mailto:[emailanda@gmail.com]">Email: [emailanda@gmail.com]</a>
+            <a href="[https://linkedin.com/in/username-anda]" target="_blank">LinkedIn</a>
+            <a href="[https://github.com/username-anda]" target="_blank">GitHub</a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 [Nama Lengkap Anda]. Dibuat dengan HTML & CSS di GitHub Pages.
+        </div>
+    </footer>
+
+</body>
+</html>

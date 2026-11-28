@@ -1,483 +1,578 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio | [Nama Lengkap Anda] - Mahasiswa Statistika</title>
-    <style>
-        :root {
-            --primary: #1e3a8a;      /* Biru gelap profesional */
-            --secondary: #2563eb;    /* Biru aksen */
-            --bg-light: #f8fafc;     /* Latar abu-abu sangat muda */
-            --text-dark: #1e293b;    /* Teks utama */
-            --text-muted: #64748b;   /* Teks sekunder */
-            --white: #ffffff;
-            --border: #e2e8f0;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nana Puspita Huwaina — Statistics & Data Analytics Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 15px;
+    }
 
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
 
-        /* Navigasi */
-        nav {
-            background-color: var(--white);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    a:hover {
+      text-decoration: underline;
+    }
 
-        .logo {
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--primary);
-            text-decoration: none;
-        }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
 
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 1.5rem;
-        }
+    /* Header / Hero Section */
+    header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
 
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
+    .badge-role {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
 
-        .nav-links a:hover {
-            color: var(--secondary);
-        }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
 
-        /* Hero Section */
-        header {
-            background: linear-gradient(135deg, var(--primary) 0%, #172554 100%);
-            color: var(--white);
-            padding: 5rem 5%;
-            text-align: center;
-        }
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
 
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
+    .summary {
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
 
-        header p.subtitle {
-            font-size: 1.2rem;
-            color: #cbd5e1;
-            max-width: 650px;
-            margin: 0 auto 2rem auto;
-        }
+    /* Navigation Bar */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
 
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
+    nav a {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
 
-        .btn {
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.2s;
-            display: inline-block;
-        }
+    nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
 
-        .btn-primary {
-            background-color: var(--secondary);
-            color: var(--white);
-        }
+    /* Section Styling */
+    section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
 
-        .btn-primary:hover {
-            background-color: #1d4ed8;
-        }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 2px solid var(--border);
+    }
 
-        .btn-outline {
-            border: 1px solid var(--white);
-            color: var(--white);
-        }
+    /* Item Entries */
+    .entry {
+      margin-bottom: 1.65rem;
+    }
 
-        .btn-outline:hover {
-            background-color: var(--white);
-            color: var(--primary);
-        }
+    .entry:last-child {
+      margin-bottom: 0;
+    }
 
-        /* Container Utama */
-        section {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 4rem 5%;
-        }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      margin-bottom: 0.25rem;
+    }
 
-        h2.section-title {
-            font-size: 1.8rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            border-bottom: 3px solid var(--secondary);
-            display: inline-block;
-            padding-bottom: 0.3rem;
-        }
+    .entry-title {
+      font-weight: 700;
+      font-size: 1.03rem;
+      color: var(--primary);
+    }
 
-        /* About & Skills */
-        .about-text {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            margin-bottom: 2rem;
-        }
+    .entry-location {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
 
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
+    .entry-date {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
 
-        .skill-box {
-            background: var(--white);
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-        }
+    .entry-subtitle {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+      font-size: 0.94rem;
+    }
 
-        .skill-box h3 {
-            color: var(--primary);
-            margin-bottom: 0.8rem;
-            font-size: 1.1rem;
-        }
+    .org-desc {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
 
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
+    ul.bullets {
+      padding-left: 1.25rem;
+      color: var(--text-main);
+    }
 
-        .tag {
-            background-color: #eff6ff;
-            color: var(--primary);
-            padding: 0.3rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
+    ul.bullets li {
+      margin-bottom: 0.4rem;
+    }
 
-        /* Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
+    /* Projects Grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
 
-        .card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.3rem;
+      background: #fcfdff;
+    }
 
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
-        }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
 
-        .card h3 {
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            font-size: 1.2rem;
-        }
+    .project-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.99rem;
+    }
 
-        .card .tools {
-            font-size: 0.85rem;
-            color: var(--secondary);
-            font-weight: 600;
-            margin-bottom: 0.8rem;
-        }
+    .project-meta {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
 
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.2rem;
-        }
+    .project-link {
+      display: inline-block;
+      margin-top: 0.55rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
 
-        .card a.project-link {
-            color: var(--secondary);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
+    /* Skills Tags */
+    .skill-group {
+      margin-bottom: 1.1rem;
+    }
 
-        .card a.project-link:hover {
-            text-decoration: underline;
-        }
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
 
-        /* Timeline Organisasi & Pendidikan */
-        .timeline-item {
-            background: var(--white);
-            border-left: 4px solid var(--secondary);
-            padding: 1.5rem;
-            margin-bottom: 1.2rem;
-            border-radius: 0 8px 8px 0;
-            border-top: 1px solid var(--border);
-            border-right: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
+    .skill-label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
 
-        .timeline-item h3 {
-            color: var(--text-dark);
-            font-size: 1.15rem;
-        }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
 
-        .timeline-meta {
-            color: var(--secondary);
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 0.6rem;
-        }
+    .tag {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
 
-        .timeline-item ul {
-            margin-left: 1.2rem;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2rem;
+    }
 
-        /* Footer & Kontak */
-        footer {
-            background-color: var(--primary);
-            color: var(--white);
-            text-align: center;
-            padding: 3rem 5%;
-            margin-top: 2rem;
-        }
-
-        footer h2 {
-            margin-bottom: 1rem;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin: 1.5rem 0;
-            flex-wrap: wrap;
-        }
-
-        .contact-links a {
-            color: var(--white);
-            text-decoration: none;
-            border-bottom: 1px solid transparent;
-            padding-bottom: 2px;
-        }
-
-        .contact-links a:hover {
-            border-bottom: 1px solid var(--white);
-        }
-
-        .copyright {
-            font-size: 0.85rem;
-            color: #94a3b8;
-            margin-top: 2rem;
-        }
-
-        /* Responsif HP */
-        @media (max-width: 600px) {
-            .nav-links {
-                display: none;
-            }
-            header h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+    @media (max-width: 640px) {
+      header, section {
+        padding: 1.35rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
 </head>
 <body>
-
-    <!-- Navigasi Atas -->
-    <nav>
-        <a href="#" class="logo">[NamaPanggilan].stat</a>
-        <ul class="nav-links">
-            <li><a href="#about">About Me</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#experience">Organisasi</a></li>
-            <li><a href="#contact">Kontak</a></li>
-        </ul>
-    </nav>
-
-    <!-- Bagian Utama (Hero) -->
+  <div class="container">
+    <!-- HEADER -->
     <header>
-        <h1>[Nama Lengkap Anda]</h1>
-        <p class="subtitle">Mahasiswa S1 Statistika | Antusias Analisis Data, Pemodelan Statistik & Business Intelligence</p>
-        <div class="btn-group">
-            <a href="#projects" class="btn btn-primary">Lihat Proyek Data</a>
-            <!-- Jika punya file CV.pdf, upload ke repo GitHub yang sama dan ganti href menjadi "CV_NamaAnda.pdf" -->
-            <a href="[Link-Google-Drive-CV-Anda]" target="_blank" class="btn btn-outline">Unduh CV (PDF)</a>
-        </div>
+      <span class="badge-role">Statistics Undergraduate &bull; Data Analytics &amp; Data Science</span>
+      <h1>Nana Puspita Huwaina</h1>
+      <div class="contact-bar">
+        <span>+62 857-2251-3737</span>
+        <span>&bull;</span>
+        <a href="mailto:nana24001@mail.unpad.ac.id">nana24001@mail.unpad.ac.id</a>
+        <span>&bull;</span>
+        <a href="https://linkedin.com/in/nanapuspita" target="_blank" rel="noopener noreferrer">linkedin.com/in/nanapuspita</a>
+        <span>&bull;</span>
+        <a href="https://nanahuwaina.github.io/Portofolio/" target="_blank" rel="noopener noreferrer">nanahuwaina.github.io/Portofolio/</a>
+      </div>
+      <p class="summary">
+        A communicative and responsive Statistics undergraduate with strong curiosity, a passion for continuous learning, and a keen interest in statistics, data analysis, and programming. Solution-oriented with strong emotional regulation, enthusiastic about connecting with new people, and actively engaged in activities that expand both technical and interpersonal skills.
+      </p>
     </header>
 
-    <!-- Tentang Saya -->
-    <section id="about">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-text">
-            <p>
-                Halo! Saya <strong>[Nama Lengkap Anda]</strong>, mahasiswa tingkat [Semester, misal: 5 / 6] Program Studi Statistika di <strong>[Nama Universitas Anda]</strong>. Saya memiliki ketertarikan kuat dalam mengolah data mentah menjadi wawasan (<em>insight</em>) yang mendukung pengambilan keputusan.
-            </p>
-            <br>
-            <p>
-                Selain mendalami metode analisis statistik dan pemrograman data di perkuliahan, saya juga aktif mengasah kemampuan kepemimpinan, komunikasi, dan manajemen tim melalui berbagai kegiatan organisasi kampus. Saat ini, saya sedang mencari <strong>kesempatan magang (Internship)</strong> di bidang <em>Data Analyst, Data Science, Business Intelligence,</em> atau <em>Market Research</em>.
-            </p>
-        </div>
-    </section>
+    <!-- QUICK NAVIGATION -->
+    <nav aria-label="Section Navigation">
+      <a href="#experience">Work Experience</a>
+      <a href="#projects">Featured Projects</a>
+      <a href="#education">Education</a>
+      <a href="#organisation">Organisational Experience</a>
+      <a href="#skills">Skills</a>
+    </nav>
 
-    <!-- Keahlian (Skills) -->
-    <section id="skills">
-        <h2 class="section-title">Skills & Tools</h2>
-        <div class="skills-grid">
-            <div class="skill-box">
-                <h3>Pemrograman & Database</h3>
-                <div class="tags">
-                    <span class="tag">R Studio</span>
-                    <span class="tag">Python (Pandas, Scikit-Learn)</span>
-                    <span class="tag">SQL</span>
-                    <span class="tag">Microsoft Excel (Advanced)</span>
-                </div>
-            </div>
-            <div class="skill-box">
-                <h3>Metode Statistika</h3>
-                <div class="tags">
-                    <span class="tag">Analisis Regresi</span>
-                    <span class="tag">Time Series / Peramalan</span>
-                    <span class="tag">Uji Hipotesis & ANOVA</span>
-                    <span class="tag">Multivariat & Clustering</span>
-                    <span class="tag">Metodologi Survei</span>
-                </div>
-            </div>
-            <div class="skill-box">
-                <h3>Visualisasi & Soft Skills</h3>
-                <div class="tags">
-                    <span class="tag">Tableau / Looker Studio</span>
-                    <span class="tag">SPSS / Minitab</span>
-                    <span class="tag">Public Speaking</span>
-                    <span class="tag">Manajemen Proyek & Tim</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Proyek Analisis Data -->
-    <section id="projects">
-        <h2 class="section-title">Featured Projects</h2>
-        <div class="projects-grid">
-            
-            <!-- Proyek 1 -->
-            <div class="card">
-                <div>
-                    <h3>[Judul Proyek 1: Misal - Prediksi Tingkat Churn Pelanggan E-Commerce]</h3>
-                    <div class="tools">Python • Regresi Logistik • Random Forest</div>
-                    <p>
-                        Menganalisis 5.000+ data transaksi untuk mengidentifikasi faktor utama pelanggan berhenti berlangganan. Model menghasilkan akurasi 86% dan memberikan rekomendasi strategi retensi pelanggan.
-                    </p>
-                </div>
-                <a href="[Link-GitHub-atau-Colab-Proyek-1]" target="_blank" class="project-link">Lihat Kode & Laporan →</a>
-            </div>
-
-            <!-- Proyek 2 -->
-            <div class="card">
-                <div>
-                    <h3>[Judul Proyek 2: Misal - Peramalan Inflasi Bahan Pokok Menggunakan ARIMA]</h3>
-                    <div class="tools">R Studio • Time Series • Visualisasi Data</div>
-                    <p>
-                        Melakukan pemodelan deret waktu pada data BPS tahun 2020–2025 untuk memproyeksikan tren harga komoditas pangan selama 6 bulan ke depan dengan tingkat kesalahan (MAPE) di bawah 4%.
-                    </p>
-                </div>
-                <a href="[Link-RPubs-atau-GitHub-Proyek-2]" target="_blank" class="project-link">Lihat Analisis →</a>
-            </div>
-
-            <!-- Proyek 3 -->
-            <div class="card">
-                <div>
-                    <h3>[Judul Proyek 3: Misal - Dashboard Interaktif Penjualan Retail]</h3>
-                    <div class="tools">SQL • Looker Studio / Tableau • Excel</div>
-                    <p>
-                        Membersihkan data penjualan kotor menggunakan SQL dan merancang dashboard interaktif untuk memantau performa produk per wilayah, membantu mempercepat evaluasi penjualan mingguan.
-                    </p>
-                </div>
-                <a href="[Link-Dashboard-Proyek-3]" target="_blank" class="project-link">Lihat Dashboard →</a>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Pengalaman Organisasi & Pendidikan -->
+    <!-- WORK EXPERIENCE -->
     <section id="experience">
-        <h2 class="section-title">Organisasi & Pendidikan</h2>
+      <h2>Work Experience</h2>
 
-        <div class="timeline-item">
-            <h3>[Jabatan Anda, misal: Kepala Divisi Riset & Keilmuan] — [Nama Himpunan/Organisasi]</h3>
-            <div class="timeline-meta">[Bulan Tahun Mulai] – [Bulan Tahun Selesai / Sekarang]</div>
-            <ul>
-                <li>Memimpin tim beranggotakan [Jumlah] staf dalam merancang dan menganalisis survei kepuasan mahasiswa dengan total [Jumlah] responden.</li>
-                <li>Menginisiasi pelatihan olah data (R/Python) bagi mahasiswa baru yang diikuti oleh lebih dari [Jumlah] peserta.</li>
-            </ul>
+      <div class="entry">
+        <div class="entry-header">
+          <div>
+            <span class="entry-title">Kementerian Kelautan dan Perikanan</span>
+            <span class="entry-location"> — Kecamatan Gambir, Kota Jakarta Pusat</span>
+          </div>
+          <span class="entry-date">Jul 2026</span>
         </div>
+        <div class="entry-subtitle">Intern at Tim Kerja Data dan Pelayanan Publik, Sekretariat Direktorat Jenderal PDSPKP</div>
+        <p class="org-desc">
+          Kementerian Kelautan dan Perikanan (KKP) of the Republic of Indonesia is a national strategic institution headquartered in Jakarta, dedicated to managing Indonesia's marine wealth, formulating marine and fisheries policies, ensuring resource sustainability, and enhancing the competitiveness of Indonesian fishery products.
+        </p>
+        <ul class="bullets">
+          <li>Built export-import forecasting models from hundreds of thousands of historical data rows.</li>
+          <li>Created an interactive export-import dashboard with dynamic filters and scheduled data updates.</li>
+          <li>Automated the creation of fishery commodity export-import presentation slides.</li>
+          <li>Processed data and handled missing values for provincial fishery production across species.</li>
+          <li>Supported logistics and operational needs for team and project meetings.</li>
+        </ul>
+      </div>
 
-        <div class="timeline-item">
-            <h3>[Jabatan Kepanitiaan, misal: Koordinator Acara / Humas] — [Nama Acara Kampus/Nasional]</h3>
-            <div class="timeline-meta">[Bulan Tahun]</div>
-            <ul>
-                <li>Berkoordinasi dengan [Jumlah] pembicara dan mitra sponsor untuk menyukseskan seminar nasional statistika.</li>
-                <li>Mengelola alur komunikasi tim dan menyusun laporan evaluasi pasca-acara berbasis data umpan balik peserta.</li>
-            </ul>
+      <div class="entry">
+        <div class="entry-header">
+          <div>
+            <span class="entry-title">RSUP Dr. Hasan Sadikin Bandung (Collaboration with Statistics Department, Universitas Padjadjaran)</span>
+            <span class="entry-location"> — Pasteur, Kota Bandung, Jawa Barat</span>
+          </div>
+          <span class="entry-date">Jun 2026 – Nov 2026</span>
         </div>
-
-        <div class="timeline-item">
-            <h3>S1 Statistika — [Nama Universitas Anda]</h3>
-            <div class="timeline-meta">[Tahun Masuk] – Sekarang | IPK: [X.XX / 4.00]</div>
-            <ul>
-                <li>Mata Kuliah Relevan: Analisis Regresi Terapan, Metode Peramalan, Analisis Multivariat, Teknik Sampling & Survei, Basis Data.</li>
-            </ul>
-        </div>
+        <div class="entry-subtitle">Surveyor (Community Satisfaction Survey)</div>
+        <p class="org-desc">
+          RSUP Dr. Hasan Sadikin (RSHS) is a Class A teaching hospital and the primary referral center in West Java, managed by Indonesia's Ministry of Health. This role was part of a biannual collaborative project with the Statistics Department of Universitas Padjadjaran to evaluate and improve public service satisfaction.
+        </p>
+        <ul class="bullets">
+          <li>Conducted face-to-face interviews and collected survey data from hospital visitors across two biannual survey waves to evaluate public service satisfaction.</li>
+          <li>Ensured data accuracy, completeness, and adherence to standardized sampling protocols during field data collection.</li>
+          <li>Assisted in validating and compiling respondent feedback to support statistical analysis and service quality improvement recommendations.</li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Kontak -->
-    <footer id="contact">
-        <h2>Tertarik Berdiskusi atau Kolaborasi Magang?</h2>
-        <p>Silakan hubungi saya melalui email atau terhubung di LinkedIn dan GitHub.</p>
-        <div class="contact-links">
-            <a href="mailto:[emailanda@gmail.com]">Email: [emailanda@gmail.com]</a>
-            <a href="[https://linkedin.com/in/username-anda]" target="_blank">LinkedIn</a>
-            <a href="[https://github.com/username-anda]" target="_blank">GitHub</a>
-        </div>
-        <div class="copyright">
-            &copy; 2026 [Nama Lengkap Anda]. Dibuat dengan HTML & CSS di GitHub Pages.
-        </div>
-    </footer>
+    <!-- FEATURED PROJECTS -->
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <div class="project-grid">
 
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-title">Global Energy-Climate Transition &amp; Biomass Paradox Dashboard (SDG 7 &amp; 13)</div>
+            <span class="entry-date">2026</span>
+          </div>
+          <div class="project-meta">Data Mining Team Project</div>
+          <p>
+            Clustered 189 countries across 6 SDG indicators using four unsupervised algorithms (including K-Means <em>k</em> = 4 and GMM) up to 2027 projections, and built an interactive web dashboard featuring regime mapping, country benchmarking, and an AI data assistant.
+          </p>
+          <a class="project-link" href="https://febrianggi.github.io/biomass-paradox/dashboard/" target="_blank" rel="noopener noreferrer">View Live Dashboard &rarr;</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-title">Spatial Geostatistical Modeling &amp; Interactive Dashboard: Meuse River Zinc Concentration</div>
+            <span class="entry-date">2026</span>
+          </div>
+          <div class="project-meta">Spatial Statistics Team Project</div>
+          <p>
+            Performed Bayesian geostatistical modeling (INLA-SPDE) on 155 validated soil samples to generate a 3,103-grid Zinc prediction map—reducing model DIC from 221 to 69 by capturing spatial autocorrelation (Moran's <em>I</em> = 0.119, <em>p</em> &lt; 0.0001)—and deployed an interactive R Shiny simulation lab.
+          </p>
+          <a class="project-link" href="https://nanahuwaina.shinyapps.io/peta-spasial-meuse/" target="_blank" rel="noopener noreferrer">View Interactive R Shiny App &rarr;</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-title">Statistical Consulting: Sales Data System &amp; Analytics for BUMDes Desa Sayang</div>
+            <span class="entry-date">2026</span>
+          </div>
+          <div class="project-meta">Statistical Consultant (Team Project)</div>
+          <p>
+            Collaborated with BUMDes Desa Sayang stakeholders to diagnose retail record-keeping bottlenecks and designed a structured sales data workflow alongside an analytical reporting system to support data-driven inventory decisions.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-title">Cooking Oil Price Forecasting Using Time Series Analysis (ARIMA)</div>
+            <span class="entry-date">2026</span>
+          </div>
+          <div class="project-meta">Time Series Analysis Team Project</div>
+          <p>
+            Built and tuned an ARIMA forecasting model through stationarity testing, ACF/PACF diagnostics, and error evaluation (MAPE/RMSE) on historical commodity prices to generate reliable short-term market trend projections.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-title">Consumer Behavior Analysis on Buy Now Pay Later (BNPL) Usage Frequency</div>
+            <span class="entry-date">2026</span>
+          </div>
+          <div class="project-meta">Categorical Data Analysis Team Project</div>
+          <p>
+            Modeled demographic and behavioral determinants of BNPL usage frequency using Ordinal Logistic Regression (Proportional and Partial Proportional Odds) in R, complete with VIF multicollinearity diagnostics and reproducible reporting via R Markdown/Quarto.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-title">Himasta Student Organization &amp; UKM Management Database System</div>
+            <span class="entry-date">2025</span>
+          </div>
+          <div class="project-meta">Database Systems Team Project</div>
+          <p>
+            Designed a relational database schema and developed a local web dashboard application via VS Code to centralize member records, organization divisions, and UKM participation tracking for Himasta Unpad.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2>Education</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div>
+            <span class="entry-title">Universitas Padjadjaran</span>
+            <span class="entry-location"> — Jatinangor, Kabupaten Sumedang, Jawa Barat</span>
+          </div>
+          <span class="entry-date">Jun 2024 – Jan 2027 (Expected)</span>
+        </div>
+        <div class="entry-subtitle">Bachelor of Statistics &bull; GPA: 3.62 / 4.00</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div>
+            <span class="entry-title">SMA Pesantren Terpadu Hayatan Thayyibah</span>
+            <span class="entry-location"> — Kota Sukabumi, Jawa Barat</span>
+          </div>
+          <span class="entry-date">Jul 2021 – May 2024</span>
+        </div>
+        <div class="entry-subtitle">High School Mathematics and Natural Sciences &bull; Score: 94.98 / 100.00</div>
+        <ul class="bullets">
+          <li>Graduated as Best Science Student (Rank 1 Parallel) across the entire cohort.</li>
+          <li>2nd Place Winner, National Science Olympiad (OSN) in Mathematics City/Regency Level, and Provincial Delegate for West Java.</li>
+          <li>2nd Place Winner, Universitas Nusa Putra Mathematics Olympiad.</li>
+          <li>National Semifinalist, 17th Supranational Mathematics Competition.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ORGANISATIONAL EXPERIENCE -->
+    <section id="organisation">
+      <h2>Organisational Experience</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div>
+            <span class="entry-title">Badan Eksekutif Himpunan Mahasiswa Statistika (BE Himasta) Universitas Padjadjaran</span>
+            <span class="entry-location"> — FMIPA, Universitas Padjadjaran</span>
+          </div>
+          <span class="entry-date">Feb 2026 – Dec 2026</span>
+        </div>
+        <div class="entry-subtitle">Head of Arts, Culture, and Sports Department</div>
+        <p class="org-desc">
+          The primary executive student organization for Statistics undergraduates at Universitas Padjadjaran, dedicated to fostering academic excellence, student welfare, and non-academic talent development while promoting Statistics to the broader public.
+        </p>
+        <ul class="bullets">
+          <li>Led and managed a 13-member team in executing 7 departmental work programs, including Statistics Got Talent, Putra Putri Himasta, Forum UKM, Senbora Boosting, KOMPAS, and Senbora's Creation, while overseeing internal correspondence, secretarial administration, and departmental budgeting.</li>
+          <li>Served as Project Supervisor for Blazture, a flagship arts and entertainment showcase within the Statistics Day series, successfully driving over 2,900 ticket sales and attracting 3,000+ attendees.</li>
+          <li>Steered departmental performance and external representation in arts and sports, earning Senbora Himasta the Best Arts, Culture, and Sports Department (Best Interest and Talent Department) award at the MIPA Award.</li>
+          <li>Directed student talent scouting, monthly UKM monitoring, and competition delegation strategies (Senbora Boosting), guiding Himasta contingents to win 3 Gold, 6 Silver, and 5 Bronze medals at the faculty level.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div>
+            <span class="entry-title">Badan Eksekutif Himpunan Mahasiswa Statistika (BE Himasta) Universitas Padjadjaran</span>
+            <span class="entry-location"> — FMIPA, Universitas Padjadjaran</span>
+          </div>
+          <span class="entry-date">Feb 2025 – Dec 2025</span>
+        </div>
+        <div class="entry-subtitle">Staff of Arts, Culture, and Sports Department</div>
+        <ul class="bullets">
+          <li>Awarded Best Staff in the Arts, Culture, and Sports Department (Senbora) for strong commitment, coordination, and execution across departmental programs.</li>
+          <li>Served as Project Supervisor for Statistics Got Talent, an inter-batch arts, sports, and esports competition to select student delegates, and accompanied the contingent at the faculty-level competition where Himasta won Overall Champion (7 Gold, 3 Silver, 3 Bronze).</li>
+          <li>Supported departmental talent scouting and delegate coordination initiatives that earned Senbora Himasta the Best Interest and Talent Department award at the MIPA Award.</li>
+          <li>Acted as Event Staff for Putra Putri Himasta, managing quarantine and preparation programs while mentoring delegates who went on to win 1 Winner and 1 2nd Runner-Up at Putra Putri MIPA.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div>
+            <span class="entry-title">Selected National, University &amp; Departmental Committees (IHMSI &amp; Unpad)</span>
+            <span class="entry-location"> — Universitas Padjadjaran</span>
+          </div>
+          <span class="entry-date">Jan 2025 – Nov 2026</span>
+        </div>
+        <div class="entry-subtitle">Project Supervisor, Division Head &amp; Committee Staff</div>
+        <ul class="bullets">
+          <li>Project Supervisor for Blazture (2026) and Statistics Got Talent (2025).</li>
+          <li>Head of Education Division for Unpad Goes To School Sukabumi (2026).</li>
+          <li>Vice Head of Event Division for Study Pengenalan Lingkungan / Statistics Freshmen Orientation (2025).</li>
+          <li>Transportation &amp; Logistics Staff for Musyawarah Nasional Statistika Se-Indonesia (IHMSI).</li>
+          <li>Decoration Staff for Prabu Unpad / University-Level Student Orientation (2025).</li>
+          <li>Public Relations Staff for Statistics Day (2025).</li>
+          <li>Event Staff for MIPA Award and MIPA Mengabdi (2025).</li>
+          <li>PDD Staff for Putra Putri Himasta (2025).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skill-group">
+        <div class="skill-label">Hard Skills &amp; Tools</div>
+        <div class="tags">
+          <span class="tag">R</span>
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">SPSS</span>
+          <span class="tag">Minitab</span>
+          <span class="tag">Power BI / Tableau</span>
+          <span class="tag">Git / GitHub</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">Soft Skills</div>
+        <div class="tags">
+          <span class="tag">Time Management</span>
+          <span class="tag">Leadership</span>
+          <span class="tag">Team Management</span>
+          <span class="tag">Critical Thinking</span>
+          <span class="tag">Analytical Problem Solving</span>
+          <span class="tag">Cross-Functional Coordination</span>
+          <span class="tag">Public Speaking</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Nana Puspita Huwaina &bull; Built for GitHub Pages
+    </footer>
+  </div>
 </body>
 </html>

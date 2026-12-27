@@ -125,16 +125,20 @@
       padding: 2rem 1.5rem 4rem;
     }
 
-    /* ===== HERO UPGRADE (PROJECT SHOWCASE + IDENTITY) ===== */
+    /* ===== HERO: PORTRAIT FIRST + FEATURED HIGHLIGHTS ===== */
     .hero {
       background: linear-gradient(135deg, #ffffff 0%, #fff7fb 55%, #fffbeb 100%);
       border: 1.5px solid var(--pastel-pink-border);
       border-radius: 24px;
-      padding: 2.25rem;
+      padding: 2.3rem;
       margin-bottom: 1.5rem;
       box-shadow: var(--shadow-soft);
+      display: block;
+    }
+
+    .hero-top-grid {
       display: grid;
-      grid-template-columns: 1.12fr 1fr;
+      grid-template-columns: 1.25fr 0.75fr;
       gap: 2.2rem;
       align-items: center;
     }
@@ -150,7 +154,7 @@
       border: 1px solid #a7f3d0;
       padding: 0.3rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.1rem;
     }
 
     .pulse-dot {
@@ -161,63 +165,25 @@
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
     }
 
-    .hero-identity {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-   .avatar-ring {
-  width: 120px;        /* Sebelumnya 74px, diperbesar jadi 120px (bisa juga 140px) */
-  height: 120px;       /* Samakan dengan width agar tetap bulat sempurna */
-  border-radius: 50%;
-  padding: 4px;        /* Bingkai gradasi sedikit lebih tebal */
-  background: linear-gradient(135deg, #ec4899, #f59e0b);
-  flex-shrink: 0;
-  position: relative;
-}
-
-.avatar-img,
-.avatar-fallback {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center 20%;  /* Menyesuaikan fokus agak ke atas agar wajah tepat di tengah */
-  transform: scale(1.15);       /* Opsional: zoom-in sedikit supaya wajah lebih besar */
-  background: linear-gradient(135deg, #be185d, #b45309);
-  color: #fff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 800;
-  font-size: 2rem;
-  display: grid;
-  place-items: center;
-  border: 3px solid #fff;
-}
-
-    .avatar-fallback {
-      display: none;
-    }
-
     .hero-role {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: #be185d;
-      margin-bottom: 0.15rem;
+      margin-bottom: 0.25rem;
     }
 
     .hero-name {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+      font-size: clamp(1.9rem, 3.2vw, 2.55rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.1;
       color: #0f172a;
+      margin-bottom: 0.85rem;
     }
 
     .hero-headline {
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       line-height: 1.48;
       color: #1e293b;
       margin-bottom: 0.65rem;
@@ -229,10 +195,10 @@
     }
 
     .hero-summary {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: #475569;
-      margin-bottom: 1.35rem;
-      line-height: 1.6;
+      margin-bottom: 1.4rem;
+      line-height: 1.62;
     }
 
     .hero-actions {
@@ -329,70 +295,153 @@
       color: #64748b;
     }
 
-    /* Hero Right: Project Showcase */
-    .hero-showcase {
+    /* Hero Right: Large Portrait */
+    .hero-portrait-wrap {
       display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
+      justify-content: center;
     }
 
-    .showcase-card {
+    .portrait-frame {
       position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.16);
-      background: linear-gradient(135deg, #fce7f3, #fef3c7);
-      aspect-ratio: 16 / 9;
+      width: 100%;
+      max-width: 285px;
+      aspect-ratio: 4 / 5;
+      border-radius: 24px;
+      padding: 5px;
+      background: linear-gradient(145deg, #f472b6, #fbbf24);
+      box-shadow: 0 20px 38px -14px rgba(219, 39, 119, 0.25);
     }
 
-    .showcase-sub {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
-    }
-
-    .showcase-sub .showcase-card {
-      aspect-ratio: 16 / 10;
-    }
-
-    .showcase-card img {
+    .portrait-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 15%;
+      border-radius: 19px;
       display: block;
-      transition: transform 0.35s ease;
+      background: #ffffff;
     }
 
-    .showcase-card:hover img {
-      transform: scale(1.04);
-    }
-
-    .showcase-fallback {
+    .portrait-fallback {
       width: 100%;
       height: 100%;
+      border-radius: 19px;
+      background: linear-gradient(145deg, #fdf2f8, #fef3c7);
+      color: #be185d;
       display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      place-items: center;
       text-align: center;
-      padding: 1rem;
-      color: var(--accent-rose-hover);
-      font-size: 0.8rem;
+      align-content: center;
+      gap: 0.35rem;
+    }
+
+    .portrait-fallback span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+    }
+
+    .portrait-fallback small {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .portrait-badge {
+      position: absolute;
+      left: -14px;
+      bottom: 18px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid #fbcfe8;
+      border-radius: 14px;
+      padding: 0.55rem 0.9rem;
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .portrait-badge strong {
+      font-size: 0.88rem;
+      color: #0f172a;
+    }
+
+    .portrait-badge span {
+      font-size: 0.74rem;
+      color: #be185d;
       font-weight: 600;
     }
 
-    .showcase-caption {
-      position: absolute;
-      left: 0.65rem;
-      bottom: 0.65rem;
-      background: rgba(15, 23, 42, 0.76);
-      backdrop-filter: blur(6px);
-      color: #ffffff;
-      font-size: 0.73rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
+    /* Strip Project Pilihan di Bawah Profil */
+    .hero-featured {
+      margin-top: 1.9rem;
+      padding-top: 1.4rem;
+      border-top: 1px dashed #f3d1e0;
+    }
+
+    .hero-featured-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #be185d;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+
+    .mini-proj {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      background: #ffffff;
+      border: 1px solid #f1e4eb;
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      color: #0f172a;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .mini-proj:hover {
+      transform: translateY(-2px);
+      border-color: #f472b6;
+      box-shadow: 0 10px 20px -10px rgba(219, 39, 119, 0.15);
+      color: #0f172a;
+    }
+
+    .mini-proj-tag {
+      align-self: flex-start;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
       border-radius: 999px;
+      background: #fdf2f8;
+      color: #be185d;
+      margin-bottom: 0.15rem;
+    }
+
+    .mini-proj-tag.tag-amber {
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    .mini-proj-tag.tag-slate {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .mini-proj strong {
+      font-size: 0.88rem;
+      line-height: 1.3;
+    }
+
+    .mini-proj small {
+      font-size: 0.76rem;
+      color: #64748b;
     }
 
     /* ===== KPI STRIP ===== */
@@ -953,7 +1002,13 @@
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 900px) {
-      .hero {
+      .hero-top-grid {
+        grid-template-columns: 1fr;
+      }
+      .portrait-frame {
+        max-width: 240px;
+      }
+      .hero-featured-grid {
         grid-template-columns: 1fr;
       }
       .kpi-strip {
@@ -1076,81 +1131,83 @@
   </header>
 
   <main class="container">
-    <!-- HERO UPGRADE -->
-    <section class="hero" aria-label="Introduction and Project Showcase">
-      <div class="hero-left">
-        <div class="hero-status">
-          <span class="pulse-dot"></span>
-          Open for Data Analyst &amp; Data Science Internships
+    <!-- HERO UPGRADE: PROFIL & FOTO BESAR DI ATAS + PROJECT PILIHAN -->
+    <section class="hero" aria-label="Profile and Featured Projects">
+      <div class="hero-top-grid">
+        <!-- KIRI: PROFIL & CTA -->
+        <div class="hero-left">
+          <div class="hero-status">
+            <span class="pulse-dot"></span>
+            Open for Data Analyst &amp; Data Science Internships
+          </div>
+
+          <p class="hero-role">Statistics Undergraduate &bull; Universitas Padjadjaran</p>
+          <h1 class="hero-name">Nana Puspita Huwaina</h1>
+
+          <p class="hero-headline">
+            Turning <strong>complex data</strong> into clear forecasts, spatial insights, and interactive dashboards.
+          </p>
+
+          <p class="hero-summary">
+            Experienced in building export-import forecasting models at KKP, leading clinical field surveys at RSHS, and managing high-impact student initiatives.
+          </p>
+
+          <div class="hero-actions">
+            <a href="CV_Nana%20Puspita%20Huwaina.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              Download CV (PDF) &darr;
+            </a>
+            <button type="button" onclick="window.print()" class="btn-print">
+              Download Portfolio (PDF) &darr;
+            </button>
+            <a href="#projects" class="btn-secondary">
+              View Case Studies &rarr;
+            </a>
+          </div>
+
+          <div class="hero-contacts">
+            <a href="mailto:nana24001@mail.unpad.ac.id" class="contact-pill">&#9993; nana24001@mail.unpad.ac.id</a>
+            <a href="https://linkedin.com/in/nanapuspita" target="_blank" rel="noopener noreferrer" class="contact-pill">in/nanapuspita</a>
+            <a href="https://nanahuwaina.github.io/Portofolio/" target="_blank" rel="noopener noreferrer" class="contact-pill">GitHub Pages</a>
+            <span class="contact-pill muted">+62 857-2251-3737</span>
+          </div>
         </div>
 
-        <div class="hero-identity">
-          <div class="avatar-ring">
-            <img src="images/foto-nana.jpg" alt="Nana Puspita Huwaina" class="avatar-img"
+        <!-- KANAN: FOTO PROFIL BESAR -->
+        <div class="hero-portrait-wrap">
+          <div class="portrait-frame">
+            <img src="images/foto-nana.jpg" alt="Nana Puspita Huwaina" class="portrait-img"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
-            <span class="avatar-fallback">NP</span>
+            <div class="portrait-fallback">
+              <span>NP</span>
+              <small>Simpan foto di<br><code>images/foto-nana.jpg</code></small>
+            </div>
+            <div class="portrait-badge">
+              <strong>GPA 3.62 / 4.00</strong>
+              <span>Statistics &bull; Unpad</span>
+            </div>
           </div>
-          <div>
-            <p class="hero-role">Statistics Undergraduate &bull; Universitas Padjadjaran</p>
-            <h1 class="hero-name">Nana Puspita Huwaina</h1>
-          </div>
-        </div>
-
-        <p class="hero-headline">
-          Turning <strong>complex data</strong> into clear forecasts, spatial insights, and interactive dashboards.
-        </p>
-
-        <p class="hero-summary">
-          Experienced in building export-import forecasting models at KKP, leading clinical field surveys at RSHS, and managing high-impact student initiatives.
-        </p>
-
-        <div class="hero-actions">
-          <a href="CV_Nana%20Puspita%20Huwaina.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            Download CV (PDF) &darr;
-          </a>
-          <button type="button" onclick="window.print()" class="btn-print">
-            Download Portfolio (PDF) &darr;
-          </button>
-          <a href="#projects" class="btn-secondary">
-            View Case Studies &rarr;
-          </a>
-        </div>
-
-        <div class="hero-contacts">
-          <a href="mailto:nana24001@mail.unpad.ac.id" class="contact-pill">
-            &#9993; nana24001@mail.unpad.ac.id
-          </a>
-          <a href="https://linkedin.com/in/nanapuspita" target="_blank" rel="noopener noreferrer" class="contact-pill">
-            in/nanapuspita
-          </a>
-          <a href="https://nanahuwaina.github.io/Portofolio/" target="_blank" rel="noopener noreferrer" class="contact-pill">
-            GitHub Pages
-          </a>
-          <span class="contact-pill muted">+62 857-2251-3737</span>
         </div>
       </div>
 
-      <!-- HERO RIGHT: PROJECT SHOWCASE -->
-      <div class="hero-showcase">
-        <div class="showcase-card">
-          <img src="images/project-biomass.jpg" alt="Global Energy-Climate Transition Dashboard"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div class="showcase-fallback">Simpan gambar di:<br><code>images/project-biomass.jpg</code></div>
-          <span class="showcase-caption">SDG 7 &amp; 13 Dashboard</span>
-        </div>
-        <div class="showcase-sub">
-          <div class="showcase-card">
-            <img src="images/project-meuse.jpg" alt="Peta Spasial Meuse River"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="showcase-fallback"><code>images/project-meuse.jpg</code></div>
-            <span class="showcase-caption">Spatial R Shiny</span>
-          </div>
-          <div class="showcase-card">
-            <img src="images/project-arima.jpg" alt="ARIMA Forecasting"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="showcase-fallback"><code>images/project-arima.jpg</code></div>
-            <span class="showcase-caption">ARIMA Forecast</span>
-          </div>
+      <!-- PROJECT PILIHAN (RINGKAS DI BAWAH PROFIL) -->
+      <div class="hero-featured">
+        <div class="hero-featured-label">Featured Highlights</div>
+        <div class="hero-featured-grid">
+          <a href="https://febrianggi.github.io/biomass-paradox/dashboard/" target="_blank" rel="noopener noreferrer" class="mini-proj">
+            <span class="mini-proj-tag">Dashboard</span>
+            <strong>SDG 7 &amp; 13 Biomass Paradox</strong>
+            <small>189 negara &bull; K-Means &amp; GMM</small>
+          </a>
+          <a href="https://nanahuwaina.shinyapps.io/peta-spasial-meuse/" target="_blank" rel="noopener noreferrer" class="mini-proj">
+            <span class="mini-proj-tag tag-amber">Spatial</span>
+            <strong>Meuse River Zinc Mapping</strong>
+            <small>Bayesian INLA-SPDE &bull; R Shiny</small>
+          </a>
+          <a href="#projects" class="mini-proj">
+            <span class="mini-proj-tag tag-slate">Forecasting</span>
+            <strong>Cooking Oil Price ARIMA</strong>
+            <small>Time Series &bull; MAPE/RMSE</small>
+          </a>
         </div>
       </div>
     </section>

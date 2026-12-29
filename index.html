@@ -332,9 +332,15 @@
     }
     .section-sub { font-size: 0.9rem; color: #64748b; margin-top: -0.85rem; margin-bottom: 1.35rem; }
 
-    /* ===== EXPERIENCE ===== */
-    .entry { margin-bottom: 1.7rem; padding-bottom: 1.5rem; border-bottom: 1px dashed #f1e4eb; }
+    /* ===== EXPERIENCE & ORGANISATION WITH 2x2 PHOTO GRID ===== */
+    .entry { margin-bottom: 1.85rem; padding-bottom: 1.65rem; border-bottom: 1px dashed #f1e4eb; }
     .entry:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .entry-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
     .entry-header {
       display: flex; justify-content: space-between; align-items: flex-start;
       flex-wrap: wrap; gap: 0.4rem 1rem; margin-bottom: 0.3rem;
@@ -354,6 +360,44 @@
     ul.bullets { padding-left: 1.25rem; color: var(--text-primary); }
     ul.bullets li { margin-bottom: 0.42rem; }
     ul.bullets li::marker { color: #ec4899; }
+
+    .entry-photos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+    .exp-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fce7f3, #fef3c7);
+      border: 1px solid #f1e4eb;
+      box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.12);
+    }
+    .exp-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .exp-photo-wrap:hover .exp-photo { transform: scale(1.07); }
+    .exp-photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.4rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #be185d;
+      line-height: 1.25;
+      word-break: break-word;
+    }
 
     /* ===== PROJECTS ===== */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.35rem; }
@@ -495,6 +539,8 @@
       .hero-featured-grid { grid-template-columns: 1fr; }
       .kpi-strip { grid-template-columns: repeat(2, 1fr); }
       .skills-bento { grid-template-columns: 1fr; }
+      .entry-grid { grid-template-columns: 1fr; }
+      .entry-photos { margin-top: 0.85rem; }
     }
     @media (max-width: 600px) {
       .nav-inner { flex-direction: column; align-items: flex-start; }
@@ -637,36 +683,86 @@
       <div class="kpi-card"><div class="kpi-value">3,000+</div><div class="kpi-label">Flagship Event Attendees</div></div>
     </div>
 
-    <!-- EXPERIENCE -->
+    <!-- WORK EXPERIENCE WITH 2x2 PHOTO GRID -->
     <section id="experience" class="reveal">
       <h2>Work Experience</h2>
+
+      <!-- WORK 1: KKP -->
       <div class="entry">
-        <div class="entry-header">
-          <div><span class="entry-title">Kementerian Kelautan dan Perikanan</span><span class="entry-location"> — Jakarta Pusat</span></div>
-          <span class="entry-date">Jul 2026</span>
+        <div class="entry-grid">
+          <div class="entry-content">
+            <div class="entry-header">
+              <div><span class="entry-title">Kementerian Kelautan dan Perikanan</span><span class="entry-location"> — Jakarta Pusat</span></div>
+              <span class="entry-date">Jul 2026</span>
+            </div>
+            <div class="entry-subtitle">Intern at Tim Kerja Data dan Pelayanan Publik, Sekretariat Direktorat Jenderal PDSPKP</div>
+            <p class="org-desc">National strategic institution managing Indonesia's marine wealth, formulating marine and fisheries policies, and enhancing fishery product competitiveness.</p>
+            <ul class="bullets">
+              <li>Built export-import forecasting models from hundreds of thousands of historical data rows.</li>
+              <li>Created an interactive export-import dashboard with dynamic filters and scheduled data updates.</li>
+              <li>Automated the creation of fishery commodity export-import presentation slides.</li>
+              <li>Processed data and handled missing values for provincial fishery production across species.</li>
+              <li>Supported logistics and operational needs for team and project meetings.</li>
+            </ul>
+          </div>
+
+          <div class="entry-photos">
+            <div class="exp-photo-wrap">
+              <img src="images/work-kkp-1.jpg" alt="Magang KKP 1" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/work-kkp-1.jpg</div>
+            </div>
+            <div class="exp-photo-wrap">
+              <img src="images/work-kkp-2.jpg" alt="Magang KKP 2" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/work-kkp-2.jpg</div>
+            </div>
+            <div class="exp-photo-wrap">
+              <img src="images/work-kkp-3.jpg" alt="Magang KKP 3" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/work-kkp-3.jpg</div>
+            </div>
+            <div class="exp-photo-wrap">
+              <img src="images/work-kkp-4.jpg" alt="Magang KKP 4" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/work-kkp-4.jpg</div>
+            </div>
+          </div>
         </div>
-        <div class="entry-subtitle">Intern at Tim Kerja Data dan Pelayanan Publik, Sekretariat Direktorat Jenderal PDSPKP</div>
-        <p class="org-desc">National strategic institution managing Indonesia's marine wealth, formulating marine and fisheries policies, and enhancing fishery product competitiveness.</p>
-        <ul class="bullets">
-          <li>Built export-import forecasting models from hundreds of thousands of historical data rows.</li>
-          <li>Created an interactive export-import dashboard with dynamic filters and scheduled data updates.</li>
-          <li>Automated the creation of fishery commodity export-import presentation slides.</li>
-          <li>Processed data and handled missing values for provincial fishery production across species.</li>
-          <li>Supported logistics and operational needs for team and project meetings.</li>
-        </ul>
       </div>
+
+      <!-- WORK 2: RSHS -->
       <div class="entry">
-        <div class="entry-header">
-          <div><span class="entry-title">RSUP Dr. Hasan Sadikin Bandung (Collab with Statistics Unpad)</span><span class="entry-location"> — Bandung, Jawa Barat</span></div>
-          <span class="entry-date">Jun 2026 – Nov 2026</span>
+        <div class="entry-grid">
+          <div class="entry-content">
+            <div class="entry-header">
+              <div><span class="entry-title">RSUP Dr. Hasan Sadikin Bandung (Collab with Statistics Unpad)</span><span class="entry-location"> — Bandung, Jawa Barat</span></div>
+              <span class="entry-date">Jun 2026 – Nov 2026</span>
+            </div>
+            <div class="entry-subtitle">Surveyor (Community Satisfaction Survey)</div>
+            <p class="org-desc">Class A teaching hospital and primary referral center in West Java. Biannual collaborative project with the Statistics Department of Universitas Padjadjaran to evaluate public service satisfaction.</p>
+            <ul class="bullets">
+              <li>Conducted face-to-face interviews and collected survey data across two biannual waves.</li>
+              <li>Ensured data accuracy, completeness, and adherence to standardized sampling protocols.</li>
+              <li>Assisted in validating and compiling respondent feedback for service quality improvement recommendations.</li>
+            </ul>
+          </div>
+
+          <div class="entry-photos">
+            <div class="exp-photo-wrap">
+              <img src="images/work-rshs-1.jpg" alt="Surveyor RSHS 1" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/work-rshs-1.jpg</div>
+            </div>
+            <div class="exp-photo-wrap">
+              <img src="images/work-rshs-2.jpg" alt="Surveyor RSHS 2" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/work-rshs-2.jpg</div>
+            </div>
+            <div class="exp-photo-wrap">
+              <img src="images/work-rshs-3.jpg" alt="Surveyor RSHS 3" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/work-rshs-3.jpg</div>
+            </div>
+            <div class="exp-photo-wrap">
+              <img src="images/work-rshs-4.jpg" alt="Surveyor RSHS 4" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/work-rshs-4.jpg</div>
+            </div>
+          </div>
         </div>
-        <div class="entry-subtitle">Surveyor (Community Satisfaction Survey)</div>
-        <p class="org-desc">Class A teaching hospital and primary referral center in West Java. Biannual collaborative project with the Statistics Department of Universitas Padjadjaran to evaluate public service satisfaction.</p>
-        <ul class="bullets">
-          <li>Conducted face-to-face interviews and collected survey data across two biannual waves.</li>
-          <li>Ensured data accuracy, completeness, and adherence to standardized sampling protocols.</li>
-          <li>Assisted in validating and compiling respondent feedback for service quality improvement recommendations.</li>
-        </ul>
       </div>
     </section>
 
@@ -776,7 +872,7 @@
       <div class="entry">
         <div class="entry-header">
           <div><span class="entry-title">Universitas Padjadjaran</span><span class="entry-location"> — Jatinangor, Sumedang</span></div>
-          <span class="entry-date">Jun 2024 – Jan 2028 (Expected)</span>
+          <span class="entry-date">Jun 2024 – Jan 2027 (Expected)</span>
         </div>
         <div class="entry-subtitle">Bachelor of Statistics &bull; GPA: 3.62 / 4.00</div>
       </div>
@@ -794,31 +890,81 @@
       </div>
     </section>
 
-    <!-- ORGANISATION -->
+    <!-- ORGANISATION WITH 2x2 PHOTO GRID -->
     <section id="organisation" class="reveal">
       <h2>Organisational Experience</h2>
+
+      <!-- ORG 1: HEAD OF DEPT -->
       <div class="entry">
-        <div class="entry-header">
-          <div><span class="entry-title">BE Himasta Universitas Padjadjaran</span><span class="entry-location"> — FMIPA Unpad</span></div>
-          <span class="entry-date">Feb 2026 – Dec 2026</span>
+        <div class="entry-grid">
+          <div class="entry-content">
+            <div class="entry-header">
+              <div><span class="entry-title">BE Himasta Universitas Padjadjaran</span><span class="entry-location"> — FMIPA Unpad</span></div>
+              <span class="entry-date">Feb 2026 – Dec 2026</span>
+            </div>
+            <div class="entry-subtitle">Head of Arts, Culture, and Sports Department</div>
+            <ul class="bullets">
+              <li>Led a 13-member team executing 7 work programs, correspondence, administration, and departmental budgeting.</li>
+              <li>Project Supervisor for Blazture (2,900+ tickets sold, 3,000+ attendees).</li>
+              <li>Earned Best Arts, Culture, and Sports Department at the MIPA Award; contingents won 3 Gold, 6 Silver, and 5 Bronze medals.</li>
+            </ul>
+          </div>
+
+          <div class="entry-photos">
+            <div class="exp-photo-wrap">
+              <img src="images/org-himasta26-1.jpg" alt="BE Himasta 2026 1" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/org-himasta26-1.jpg</div>
+            </div>
+            <div class="exp-photo-wrap">
+              <img src="images/org-himasta26-2.jpg" alt="BE Himasta 2026 2" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/org-himasta26-2.jpg</div>
+            </div>
+            <div class="exp-photo-wrap">
+              <img src="images/org-himasta26-3.jpg" alt="BE Himasta 2026 3" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/org-himasta26-3.jpg</div>
+            </div>
+            <div class="exp-photo-wrap">
+              <img src="images/org-himasta26-4.jpg" alt="BE Himasta 2026 4" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/org-himasta26-4.jpg</div>
+            </div>
+          </div>
         </div>
-        <div class="entry-subtitle">Head of Arts, Culture, and Sports Department</div>
-        <ul class="bullets">
-          <li>Led a 13-member team executing 7 work programs, correspondence, administration, and departmental budgeting.</li>
-          <li>Project Supervisor for Blazture (2,900+ tickets sold, 3,000+ attendees).</li>
-          <li>Earned Best Arts, Culture, and Sports Department at the MIPA Award; contingents won 3 Gold, 6 Silver, and 5 Bronze medals.</li>
-        </ul>
       </div>
+
+      <!-- ORG 2: STAFF -->
       <div class="entry">
-        <div class="entry-header">
-          <div><span class="entry-title">BE Himasta Universitas Padjadjaran</span><span class="entry-location"> — FMIPA Unpad</span></div>
-          <span class="entry-date">Feb 2025 – Dec 2025</span>
+        <div class="entry-grid">
+          <div class="entry-content">
+            <div class="entry-header">
+              <div><span class="entry-title">BE Himasta Universitas Padjadjaran</span><span class="entry-location"> — FMIPA Unpad</span></div>
+              <span class="entry-date">Feb 2025 – Dec 2025</span>
+            </div>
+            <div class="entry-subtitle">Staff of Arts, Culture, and Sports Department</div>
+            <ul class="bullets">
+              <li>Awarded Best Staff in Senbora Department for program execution and coordination.</li>
+              <li>Project Supervisor for Statistics Got Talent (Overall Champion: 7 Gold, 3 Silver, 3 Bronze).</li>
+            </ul>
+          </div>
+
+          <div class="entry-photos">
+            <div class="exp-photo-wrap">
+              <img src="images/org-himasta25-1.jpg" alt="BE Himasta 2025 1" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/org-himasta25-1.jpg</div>
+            </div>
+            <div class="exp-photo-wrap">
+              <img src="images/org-himasta25-2.jpg" alt="BE Himasta 2025 2" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/org-himasta25-2.jpg</div>
+            </div>
+            <div class="exp-photo-wrap">
+              <img src="images/org-himasta25-3.jpg" alt="BE Himasta 2025 3" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/org-himasta25-3.jpg</div>
+            </div>
+            <div class="exp-photo-wrap">
+              <img src="images/org-himasta25-4.jpg" alt="BE Himasta 2025 4" class="exp-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="exp-photo-fallback">images/org-himasta25-4.jpg</div>
+            </div>
+          </div>
         </div>
-        <div class="entry-subtitle">Staff of Arts, Culture, and Sports Department</div>
-        <ul class="bullets">
-          <li>Awarded Best Staff in Senbora Department for program execution and coordination.</li>
-          <li>Project Supervisor for Statistics Got Talent (Overall Champion: 7 Gold, 3 Silver, 3 Bronze).</li>
-        </ul>
       </div>
     </section>
 
